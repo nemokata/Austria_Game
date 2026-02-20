@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Österreich Bundesländer-Duell</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-glow"></div>
+  <main class="app shell">
+    <header class="hero">
+      <h1>Österreich Bundesländer-Duell</h1>
+      <p>1v1 Echtzeit-Quiz mit Karte, Spezialaktionen und schnellen Reaktionen.</p>
+    </header>
+
+    <section id="home" class="card panel">
+      <h2>Spiel erstellen oder beitreten</h2>
+      <label class="field">
+        <span>Dein Name</span>
+        <input id="nameInput" maxlength="24" placeholder="Namen eingeben" />
+      </label>
+
+      <label class="field">
+        <span>Modus</span>
+        <select id="modeSelect">
+          <option value="classic">Klassisches Duell (20s)</option>
+          <option value="blitz">Blitz-Chaos (12s)</option>
+          <option value="insane">Gebietsrausch (16s)</option>
+        </select>
+      </label>
+
+      <div class="row">
+        <button id="createBtn" class="btn btn-accent">Spiel erstellen</button>
+      </div>
+      <div class="join-row">
+        <input id="gameIdInput" maxlength="6" placeholder="Spiel-ID" />
+        <button id="joinBtn" class="btn">Beitreten</button>
+      </div>
+      <p id="homeMsg" class="msg"></p>
+    </section>
+
+    <section id="lobby" class="card panel hidden">
+      <h2>Lobby <span id="gameIdLabel"></span></h2>
+      <p>Diesen Link teilen:</p>
+      <div class="share-wrap">
+        <input id="shareLink" readonly />
+        <button id="copyBtn" class="btn">Kopieren</button>
+      </div>
+      <p id="modeLabel" class="mode-pill"></p>
+      <ul id="playersList"></ul>
+      <button id="startBtn" class="btn btn-accent hidden">Spiel starten</button>
+      <p id="lobbyMsg" class="msg"></p>
+    </section>
+
+    <section id="game" class="card panel hidden">
+      <div class="status-row hud">
+        <div id="roundLabel" class="chip"></div>
+        <div id="timerLabel" class="chip chip-hot"></div>
+        <div id="announcer" class="announcer">⚡ Das Duell beginnt!</div>
+      </div>
+
+      <div class="layout">
+        <div class="left-col">
+          <h3 id="questionState"></h3>
+          <p id="questionText"></p>
+          <div id="options" class="options"></div>
+
+          <h4>Spezialaktionen</h4>
+          <div id="powerups" class="powerups">
+            <button id="powerFifty" class="btn power">50/50 <span id="countFifty">1</span></button>
+            <button id="powerFreeze" class="btn power">Einfrieren <span id="countFreeze">1</span></button>
+            <button id="powerDouble" class="btn power">Doppelt <span id="countDouble">1</span></button>
+            <button id="powerHint" class="btn power">Hinweis <span id="countHint">2</span></button>
+          </div>
+
+          <p id="roundMsg" class="msg"></p>
+
+          <div class="score-card">
+            <h4>Punkte & Combo</h4>
+            <ul id="scoreList"></ul>
+          </div>
+        </div>
+
+        <div class="map-wrap">
+          <object id="austriaMapObject" data="at.svg" type="image/svg+xml" aria-label="Österreich-Karte"></object>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
